@@ -1,0 +1,40 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+
+<script>
+   function getProductIDs() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve([111, 112, 113]);
+        }, 1000);
+    });
+}
+function getProductDetails(id) {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve("Details of product " + id);
+        }, 1000);
+    });
+}
+getProductIDs()
+    .then(function(ids) {
+        console.log("Product IDs:", ids);
+        return getProductDetails(ids[0]);
+    })
+    .then(function(details) {
+        console.log(details);
+    });
+</script>
+</body>
+
+
+</html>

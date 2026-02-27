@@ -1,0 +1,27 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+
+<script>
+    function sayHello( name,callback){
+       setTimeout(function () {
+        callback("Hello "+ name);
+    }, 3000);
+}
+sayHello("Ayesha:)", function(message) {
+    console.log(message);
+});
+  
+</script>
+</body>
+
+
+</html>

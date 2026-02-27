@@ -1,0 +1,32 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+<script>
+
+   function checkStatus(callback) {
+    setTimeout(function() {
+        callback("Status OK");
+    }, 2000);
+}
+function checkStatusPromise() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve("Status OK");
+        }, 2000);
+    });
+}
+checkStatusPromise().then(function(result) {
+    console.log(result);
+});
+</script>
+</body>
+
+
+</html>

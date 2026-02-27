@@ -1,0 +1,30 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+<script>
+   let fastPromise = new Promise(function(resolve) {
+    setTimeout(function() {
+        resolve("Fast Promise Won!");
+    }, 1000);
+});
+let slowPromise = new Promise(function(resolve) {
+    setTimeout(function() {
+        resolve("Slow Promise Won!!!");
+    }, 3000);
+});
+Promise.race([fastPromise, slowPromise])
+    .then(function(result) {
+        console.log(result);
+    });
+</script>
+</body>
+
+
+</html>

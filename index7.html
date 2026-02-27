@@ -1,0 +1,51 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+<script>
+function login() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve("User logged in");
+        }, 1000);
+    });
+}
+
+function getProfile() {
+    return new Promise(function(resolve, reject) {
+        let error = false;
+
+        setTimeout(function() {
+            if (error) {
+                reject("Profile failed!");
+            } else {
+                resolve("User profile data");
+            }
+        }, 1000);
+    });
+}
+async function fetchData() {
+    try {
+        let message = await login();
+        console.log(message);
+
+        let profile = await getProfile();
+        console.log(profile);
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
+}
+fetchData();
+   
+</script>
+</body>
+
+
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input type="text" id="message">
+<button onclick="sendMessage()">Send</button> 
+
+<script>
+let socket = new WebSocket('https://echo.websocket.org/');
+socket.onopen = function() {
+    console.log("Connected to server");
+};
+function sendMessage() {
+    let msg = document.getElementById("message").value;
+    socket.send(msg);
+}
+
+</script>
+</body>
+</html>

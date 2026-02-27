@@ -1,0 +1,25 @@
+<html>
+
+<head>
+
+<title> Lab 02 </title>
+</head>
+<body>
+<h1>
+    <b>JavaScript</b>
+</h1>
+<script>
+   let buffer = new ArrayBuffer(16);
+let view = new Uint8Array(buffer);
+for (let i = 0; i < view.length; i++) {
+    view[i] = 65 + i; 
+}
+let decoder = new TextDecoder();
+let text = decoder.decode(buffer);
+console.log(text);
+
+</script>
+</body>
+
+
+</html>

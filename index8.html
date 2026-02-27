@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="file" id="fileInput">
+
+<script>
+document.getElementById("fileInput").addEventListener("change", function(event) {
+    let file = event.target.files[0];
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        console.log("File Content:");
+        console.log(e.target.result);
+    };
+
+    reader.readAsText(file);
+});
+</script>
+
+</body>
+</html>
